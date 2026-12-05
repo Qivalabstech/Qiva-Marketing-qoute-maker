@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QivaLabs Marketing Quote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain sales desk; a Udaipur business owner filling it in on a phone
+   IDEA: QivaLabs' "player one" level path that ends in a printed quote slip
+   PICTURE: the form itself, then an analysing checklist; findings and three plan cards as the payoff
+   COLOUR+TYPE: Udaipur lake teal dominant, white ground, coral accent; Sora titles, Plus Jakarta Sans body
+   LAYOUT: one calm 900px column of questions; results open to full width */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1517);--ink:light-dark(#10232a,#e6f0f1);--mut:light-dark(#566a70,#93a7ac);--lake:light-dark(#0e5566,#2f97aa);--band:light-dark(#0e5566,#0d3740);--aq:light-dark(#eaf4f5,#11252a);--line:light-dark(#d3e2e4,#263c41);--acc:light-dark(#d93a45,#ff6f77);--card:light-dark(#fff,#0f1e21);--ok:light-dark(#137a4a,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;position:relative;z-index:1;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px/1.1 Sora,sans-serif}
+.brand small{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;opacity:.85}
+.wa{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.wa:hover{background:rgba(255,255,255,.12)}
+.hero{padding-top:20px;padding-bottom:84px;position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,4.4vw,46px);max-width:19ch}
+.hero p{max-width:62ch;opacity:.92;margin:14px 0 0;font-size:17px}
+.sky{position:absolute;left:0;bottom:0;width:100%;height:96px;z-index:0}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="https://www.qivalabs.com/" target="_blank" rel="noopener"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fff"/><circle cx="16.5" cy="16.5" r="8" fill="none" stroke="#0e5566" stroke-width="4"/><path d="M21 21l6.5 6.5" stroke="#d93a45" stroke-width="4" stroke-linecap="round"/></svg><span>QivaLabs<small>Marketing quote builder</small></span></a>
+    <a class="wa" href="https://wa.me/917231873730" target="_blank" rel="noopener">WhatsApp +91 72318 73730</a>
+  </div>
+  <div class="wrap hero">
+    <h1>Your marketing plan and price in three minutes</h1>
+    <p>Answer a few questions about your business and the marketing you need. We analyse your answers against the Udaipur market, then build three plans for Instagram, Google Business Profile and more, each priced 10% below the local market rate.</p>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 62Q120 26 260 52T520 42T800 50T1200 36V96H0z" fill="#fff" fill-opacity=".07"/>
+    <path d="M820 74V46h22v-8h10v8h34V34h12v12h44V28h16v18h44V38h12v8h24v28z" fill="#fff" fill-opacity=".16"/>
+    <circle cx="847" cy="36" r="6" fill="#fff" fill-opacity=".16"/><circle cx="892" cy="30" r="7" fill="#fff" fill-opacity=".16"/><circle cx="950" cy="24" r="9" fill="#fff" fill-opacity=".16"/><circle cx="1012" cy="34" r="6" fill="#fff" fill-opacity=".16"/>
+    <path d="M0 78Q150 68 300 78T600 78T900 78T1200 78V96H0z" style="fill:var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.app{margin-top:-40px;position:relative;z-index:2;padding-bottom:64px}
+#f{max-width:900px;margin:0 auto}.app.full #f{max-width:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 14px 34px -22px rgba(8,40,48,.45)}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.lv li{flex:1 1 150px;border-radius:10px;padding:10px 12px;background:var(--aq);color:var(--mut);font-size:13.5px;line-height:1.3}
+.lv li b{display:block;color:var(--ink);font-size:15px}
+.lv li.on{background:var(--lake);color:#fff}.lv li.on b{color:#fff}
+.lv li.done b::after{content:" \2713";color:var(--ok)}
+.sh{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
+.sub{font-size:18px;margin:6px 0 14px}
+.q{margin:0 0 22px;border:0;padding:0}
+.q>label,.q legend{display:block;font-weight:600;margin:0 0 8px;padding:0}
+.hint{font-weight:400;color:var(--mut);font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:46px;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--lake);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--lake) 25%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.chip input:checked+span{background:var(--lake);border-color:var(--lake);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--acc);font-size:14px;margin-top:6px;display:none}
+.q.bad .err{display:block}.q.bad input[type=text],.q.bad input[type=tel]{border-color:var(--acc)}
+.step{display:none}.step.on{display:block}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:48px;padding:12px 22px;border-radius:12px;border:0;font-weight:700;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:var(--acc);color:#fff}.btn.sec{background:var(--aq);color:var(--ink)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{width:46px;height:46px;border:0;background:var(--aq);font-size:20px;cursor:pointer}
+.stepper output{min-width:52px;text-align:center;font-weight:700}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sv{position:relative;display:block}
+.sv input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sv div{height:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px 12px 46px;position:relative;background:var(--bg)}
+.sv div::before{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:5px;border:2px solid var(--line)}
+.sv input:checked+div{border-color:var(--lake);background:var(--aq)}
+.sv input:checked+div::before{background:var(--lake);border-color:var(--lake);box-shadow:inset 0 0 0 3px var(--aq)}
+.sv input:focus-visible+div{outline:3px solid var(--acc);outline-offset:2px}
+.sv b{display:block;font-size:15.5px}
+.sv small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4;margin:2px 0 4px}
+.sv em{font-style:normal;font-size:13px;color:var(--lake);font-weight:700;white-space:nowrap}
+.auto{font-size:14px;color:var(--mut);margin:10px 0 0}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap app" id="app">
+<form class="panel" id="f" novalidate>
+  <ol class="lv" id="lv">
+    <li class="on"><b>Level 1</b>Your business</li>
+    <li><b>Level 2</b>Marketing you need</li>
+    <li><b>Level 3</b>Analysis and quote</li>
+  </ol>
+
+  <section class="step on" id="s1">
+    <h2 class="sh">Tell us about your business</h2>
+    <div class="row2">
+      <div class="q" id="q-biz"><label for="biz">Business name</label><input id="biz" name="biz" type="text" autocomplete="organization" placeholder="e.g. Lakeview Cafe"><div class="err">Please enter your business name.</div></div>
+      <div class="q" id="q-name"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"><div class="err">Please enter your name.</div></div>
+      <div class="q" id="q-phone"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"><div class="err">Please enter a 10-digit mobile number.</div></div>
+      <div class="q"><label for="email">Email <span class="hint">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+    </div>
+    <fieldset class="q" id="q-cat"><legend>What kind of business is it?</legend><div class="chips" id="cats"></div><div class="err">Please pick one.</div></fieldset>
+    <div class="row2">
+      <div class="q"><label for="area">Area <span class="hint">(Udaipur locality)</span></label><input id="area" name="area" type="text" list="areas" placeholder="e.g. Fateh Sagar"><datalist id="areas"><option value="Old City / City Palace"><option value="Lake Pichola / Hanuman Ghat"><option value="Fateh Sagar"><option value="Ambamata"><option value="Hiran Magri"><option value="Shobhagpura"><option value="Bhuwana"><option value="Sukher"><option value="Pratap Nagar"><option value="Bedla"><option value="Outside Udaipur"></datalist></div>
+      <div class="q"><label id="locl">Number of locations</label><div class="stepper" role="group" aria-labelledby="locl"><button type="button" id="lm" aria-label="One fewer location">&minus;</button><output id="loc" aria-live="polite">1</output><button type="button" id="lp" aria-label="One more location">+</button></div></div>
+    </div>
+    <fieldset class="q"><legend>Who are your customers? <span class="hint">Pick all that apply</span></legend><div class="chips" id="auds"></div></fieldset>
+    <fieldset class="q"><legend>What do you want from marketing? <span class="hint">Pick all that apply</span></legend><div class="chips" id="goals"></div></fieldset>
+    <h3 class="sub">Where you are today</h3>
+    <div class="row2">
+      <div class="q"><label for="igh">Instagram handle <span class="hint">(optional)</span></label><input id="igh" name="igh" type="text" placeholder="@yourbusiness"></div>
+      <div class="q"><label for="foll">Instagram followers</label><select id="foll" name="foll"><option>No account yet</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>Over 10,000</option></select></div>
+    </div>
+    <fieldset class="q"><legend>Google Business Profile (Google Maps listing)</legend><div class="chips" id="gmbs"></div></fieldset>
+    <fieldset class="q"><legend>Do you have a website?</legend><div class="chips" id="sites"></div></fieldset>
+    <div class="nav"><span></span><button type="button" class="btn pri" data-go="2">Next: marketing needs</button></div>
+  </section>
+
+  <section class="step" id="s2">
+    <h2 class="sh">Choose the marketing you need</h2>
+    <fieldset class="q" id="q-svc"><legend>Monthly services <span class="hint">Most Udaipur customers find businesses on Instagram, Facebook and Google Maps</span></legend><div class="svc" id="svcs"></div><div class="err">Pick at least one service.</div></fieldset>
+    <fieldset class="q"><legend>One-time work <span class="hint">(optional)</span></legend><div class="svc" id="onces"></div><p class="auto" id="auto"></p></fieldset>
+    <fieldset class="q"><legend>Monthly ad budget <span class="hint">Paid by you to Meta or Google, not to us</span></legend><div class="chips" id="buds"></div></fieldset>
+    <div class="row2">
+      <fieldset class="q"><legend>Content language</legend><div class="chips" id="langs"></div></fieldset>
+      <div class="q"><label for="start">When do you want to start?</label><select id="start" name="start"><option>This month</option><option>Next month</option><option>Just exploring</option></select></div>
+    </div>
+    <div class="q"><label for="notes">Anything else we should know? <span class="hint">(optional)</span></label><textarea id="notes" name="notes" placeholder="Upcoming offers, busy seasons, competitors you admire"></textarea></div>
+    <div class="nav"><button type="button" class="btn sec" data-go="1">Back</button><button type="button" class="btn pri" data-go="3">Analyse and get my quote</button></div>
+  </section>
+
+  <section class="step" id="s3"><div id="out"></div></section>
+</form>
+
+<style>
+.an{max-width:640px;margin:8px auto 12px}
+.an .meta{margin:-10px 0 20px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.chk li b{color:inherit;font-size:16px}
+.chk li small{grid-column:2;font-size:14px;color:var(--mut)}
+.dot{grid-row:span 2;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:1px;position:relative}
+.chk li.on{color:var(--ink)}.chk li.on .dot{border-color:var(--lake);border-top-color:transparent;animation:spin .8s linear infinite}
+.chk li.done{color:var(--ink)}.chk li.done .dot{background:var(--lake);border-color:var(--lake)}
+.chk li.done .dot::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbar{height:8px;border-radius:99px;background:var(--aq);margin-top:20px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--lake);transition:width .5s}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 26px}
+.fd{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.fd span{font-size:12.5px;font-weight:700}
+.fd .pr{color:var(--acc)}.fd .op{color:var(--lake)}.fd .gd{color:var(--ok)}
+.fd b{display:block;margin:2px 0 4px;font-size:15.5px}
+.fd p{margin:0;font-size:14.5px;color:var(--mut)}
+.h3s{font-size:19px;margin:0 0 12px}
+</style>
+</main>
+
+<style>
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;border-bottom:2px dashed var(--line);padding-bottom:16px;margin-bottom:18px}
+.qhead h2{font-size:clamp(24px,3vw,34px);margin:4px 0}
+.meta{color:var(--mut);font-size:14px}
+.why{margin:0 0 26px;font-size:16px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:980px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1.5px solid var(--line);border-radius:14px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:12px;position:relative;background:var(--bg)}
+.plan.rec{border:2px solid var(--acc)}
+.plan.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--lake) 30%,transparent)}
+.badge{position:absolute;top:-13px;left:16px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px}
+.plan h3{font-size:21px}
+.for{color:var(--mut);font-size:14px;margin:-6px 0 0}
+.price{font:700 34px/1 Sora,sans-serif;white-space:nowrap}.price small{font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--mut)}
+.save{font-size:14px;color:var(--mut)}.save b{color:var(--ok);white-space:nowrap}
+.plan ul{margin:0;padding-left:18px;font-size:14.5px}.plan li{margin:3px 0}
+.lines{width:100%;border-collapse:collapse;font-size:14px}
+.lines td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lines td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.lines tr.t td{font-weight:700}
+.tag{font-size:12px;color:var(--lake);font-weight:700;white-space:nowrap}
+.ad{font-size:13.5px;color:var(--mut);margin:0}
+.pick{margin-top:auto;width:100%}
+.once{margin-top:26px}.once h3,.sum h3{font-size:19px;margin-bottom:8px}
+.sum{margin-top:26px;background:var(--aq);border-radius:14px;padding:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sum .btn.sec{background:var(--card);border:1.5px solid var(--line)}
+.note{font-size:13.5px;color:var(--mut);margin:14px 0 0}
+.fall{width:100%;min-height:160px;margin-top:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.foot{background:var(--band);color:#fff;font-size:14px}
+.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.foot a{color:#fff}
+</style>
+<footer class="foot"><div class="wrap"><span>QivaLabs LLP &middot; Udaipur, Rajasthan 313001 &middot; DPIIT-recognised &middot; Meta Partner Program</span><span>sales@qivalabs.com &middot; +91 72318 73730 &middot; <a href="https://www.qivalabs.com/" target="_blank" rel="noopener">qivalabs.com</a></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// Udaipur market rates per month for [Starter, Growth, Brand Leader]; QivaLabs charges 10% less
+const M = {ig:[5500,9500,13000],fb:[2500,3500,4000],gmb:[4000,5000,6000],meta:[3000,4000,6000],gads:[5000,6000,8000],shoot:[4000,6000,8000],yt:[3000,5000,8000],li:[3000,5000,7000],wa:[2000,3000,5000],seo:[6000,10000,18000],inf:[4000,5000,8000]};
+const SV = [
+  ['ig','Instagram','Posts, reels, stories, captions and DM replies',1],
+  ['fb','Facebook','Page posts, reviews, events and inbox',1],
+  ['gmb','Google Business Profile','Google Maps ranking, weekly posts, review replies',1],
+  ['meta','Meta ads','Facebook and Instagram ads that bring enquiries',0],
+  ['gads','Google Ads','Search and Maps ads for ready-to-buy customers',0],
+  ['shoot','On-site content shoots','Photo and reel shoots at your place in Udaipur',0],
+  ['yt','YouTube Shorts','Shorts and channel upkeep',0],
+  ['li','LinkedIn','Company page for B2B and hiring',0],
+  ['wa','WhatsApp broadcasts','Offers and updates to your customer list',0],
+  ['seo','Local SEO','Rank your website for Udaipur searches',0],
+  ['inf','Creator collaborations','Tie-ups with local creators (creator fees extra)',0]];
+const NAME = {ig:'Instagram management',fb:'Facebook management',gmb:'Google Business Profile',meta:'Meta ads management',gads:'Google Ads management',shoot:'On-site content shoots',yt:'YouTube Shorts',li:'LinkedIn page',wa:'WhatsApp broadcasts',seo:'Local SEO (website)',inf:'Creator collaborations'};
+const TIERS = [
+  {name:'Local Starter',for:'Get found and look professional',inc:[]},
+  {name:'Local Growth',for:'Steady enquiries with content plus paid ads',inc:['meta']},
+  {name:'Brand Leader',for:'Lead your category in Udaipur',inc:['meta','shoot']}];
+const DEL = [
+  {posts:'12 posts a month (8 designs, 4 reels)',stories:'8 stories a month',eng:'Comment replies',gmb:'4 Google posts, review replies, monthly photos',meta:'1 ad campaign at a time',shoot:'1 shoot a month',rep:'Monthly report'},
+  {posts:'20 posts a month (12 designs, 8 reels)',stories:'15 stories a month',eng:'Comments and DMs; hot leads sent to you on WhatsApp',gmb:'8 Google posts, review replies, Q&A, offers',meta:'Up to 2 ad campaigns',shoot:'1 shoot a month',rep:'Report every 2 weeks, monthly call'},
+  {posts:'30 posts a month (15 designs, 15 reels)',stories:'Daily stories',eng:'Full community management',gmb:'12 Google posts, review replies within 24 hours',meta:'Up to 4 campaigns incl. retargeting',shoot:'2 shoots a month',rep:'Weekly report, 2 strategy calls a month'}];
+const ONCE = {setup:['Instagram + Facebook profile setup',1500],gmbnew:['Google Business Profile creation and verification',5000],brand:['Brand kit: logo refresh, colours, post templates',10000],web:['5-page business website',15000]};
+const CATS = ['Hotel or homestay','Restaurant or cafe','Wedding and events','Retail or showroom','Jewellery or handicrafts','Clinic or healthcare','Salon, spa or gym','Education or coaching','Real estate','Travel and tours','Other'];
+const AUD = ['Locals in Udaipur','Domestic tourists','International tourists','Other businesses (B2B)'];
+const GOALS = ['More walk-ins','Calls and WhatsApp enquiries','Online bookings or orders','Rank on Google Maps','Brand awareness'];
+const GMBS = ['Verified','Not verified','No profile yet','Not sure'];
+const BUD = ['No ads yet','Under ₹10,000','₹10,000 to 25,000','₹25,000 to 50,000','₹50,000+'];
+const LANGS = ['English','Hindi / Hinglish','Both'];
+const AD = {meta:[6000,10000,20000],gads:[15000,15000,25000]};
+
+const chip = (name, val, type, on, label) => `<label class="chip"><input type="${type}" name="${name}" value="${esc(val)}"${on ? ' checked' : ''}><span>${esc(label ?? val)}</span></label>`;
+$('cats').innerHTML = CATS.map(c => chip('cat', c, 'radio')).join('');
+$('auds').innerHTML = AUD.map(c => chip('aud', c, 'checkbox')).join('');
+$('goals').innerHTML = GOALS.map(c => chip('goal', c, 'checkbox')).join('');
+$('gmbs').innerHTML = GMBS.map(c => chip('gmbst', c, 'radio', c === 'Not sure')).join('');
+$('sites').innerHTML = ['Yes','No'].map(c => chip('site', c, 'radio', c === 'Yes')).join('');
+$('buds').innerHTML = BUD.map((c, i) => chip('bud', i, 'radio', i === 0, c)).join('');
+$('langs').innerHTML = LANGS.map(c => chip('lang', c, 'radio', c === 'Both')).join('');
+$('svcs').innerHTML = SV.map(([k, t, d, on]) => `<label class="sv"><input type="checkbox" name="svc" value="${k}"${on ? ' checked' : ''}><div><b>${t}</b><small>${d}</small></div></label>`).join('');
+$('onces').innerHTML = ['brand','web'].map(k => `<label class="sv"><input type="checkbox" name="once" value="${k}"><div><b>${ONCE[k][0]}</b><small>One-time</small></div></label>`).join('');
+
+const form = $('f');
+let loc = 1, cur = 1, pick = null;
+
+function read() {
+  const f = new FormData(form), g = k => String(f.get(k) || '').trim();
+  return {biz:g('biz'), name:g('name'), phone:g('phone'), email:g('email'), area:g('area'), cat:g('cat'), loc,
+    aud:f.getAll('aud'), goals:f.getAll('goal'), igh:g('igh'), foll:g('foll'), gmbst:g('gmbst'), site:g('site'),
+    svc:SV.map(s => s[0]).filter(k => f.getAll('svc').includes(k)), once:f.getAll('once'), bud:Number(g('bud') || 0),
+    lang:g('lang'), start:g('start'), notes:g('notes')};
+}
+
+function calc(d, t) {
+  const T = TIERS[t];
+  const keys = SV.map(s => s[0]).filter(k => d.svc.includes(k) || T.inc.includes(k));
+  const lines = keys.map(k => {
+    const m = (k === 'fb' && !keys.includes('ig')) ? M.ig[t] : M[k][t];
+    return {k, name:NAME[k], m, inc:T.inc.includes(k) && !d.svc.includes(k)};
+  });
+  if (keys.includes('gmb') && d.loc > 1) lines.push({k:'loc', name:`Extra Google profiles (${d.loc - 1} location${d.loc > 2 ? 's' : ''})`, m:Math.round(M.gmb[t] * 0.6) * (d.loc - 1)});
+  lines.forEach(l => { l.q = Math.round(l.m * 0.9); });
+  const m = lines.reduce((s, l) => s + l.m, 0), q = lines.reduce((s, l) => s + l.q, 0);
+  return {t, keys, lines, m, q, gst:Math.round(q * 0.18)};
+}
+
+function onceItems(d) {
+  const out = [];
+  if (d.svc.includes('ig') || d.svc.includes('fb')) out.push('setup');
+  if (d.svc.includes('gmb') && (d.gmbst === 'Not verified' || d.gmbst === 'No profile yet')) out.push('gmbnew');
+  d.once.forEach(k => out.push(k));
+  return out.map(k => ({k, name:ONCE[k][0], m:ONCE[k][1], q:Math.round(ONCE[k][1] * 0.9)}));
+}
+
+function recommend(d) {
+  let p = d.bud;
+  p += Math.min(d.svc.filter(k => !['ig','fb','gmb'].includes(k)).length, 3);
+  if (d.goals.length >= 3) p++;
+  if (['Hotel or homestay','Wedding and events','Real estate','Jewellery or handicrafts'].includes(d.cat)) p++;
+  if (d.loc > 1) p++;
+  const r = p <= 1 ? 0 : p <= 4 ? 1 : 2;
+  const why = [
+    'You are starting with little or no ad budget, so the first job is a strong, active Instagram and Google profile that converts the people who already look you up.',
+    'Your goals and budget call for a steady flow of enquiries, which needs paid Meta ads running alongside regular content and an active Google profile.',
+    `With ${d.svc.length} channels${d.bud >= 3 ? ', a sizeable ad budget' : ''}${d.cat ? ' and a ' + d.cat.toLowerCase() + ' business' : ''}, you need daily content, real shoots at your place and full management to lead your category.`][r];
+  return {r, why};
+}
+
+function hints() {
+  const d = read(), o = onceItems(d).filter(x => x.k === 'setup' || x.k === 'gmbnew');
+  const web = d.site === 'No' ? ' You have no website yet; a simple site helps ads and Google rank you.' : '';
+  $('auto').textContent = (o.length ? 'We will also include: ' + o.map(x => x.name.toLowerCase()).join('; ') + '.' : '') + web;
+}
+
+function analyse(d) {
+  const F = [], has = k => d.svc.includes(k), tour = d.aud.some(a => a.includes('tourists'));
+  const add = (lv, t, x) => F.push({lv, t, x});
+  if (d.gmbst === 'Verified') add('gd', 'Google profile is live', 'Weekly posts, fresh photos and replies to every review will keep you in the top Google Maps results.');
+  else if (d.gmbst === 'Not sure') add('op', 'Google profile needs a check', 'We will confirm it in the audit. It is the main source of "near me" walk-ins and calls in Udaipur.');
+  else add('pr', 'Customers cannot find you on Google Maps', 'Your Google profile is not live. We will create and verify it first, since "near me" searches drive walk-ins.');
+  if (!has('gmb') && d.goals.some(g => g === 'More walk-ins' || g === 'Rank on Google Maps')) add('pr', 'Add Google Business Profile', 'Your goals depend on Google Maps, but it is not in your selection. We strongly suggest adding it.');
+  if (d.foll === 'No account yet') add('pr', 'No Instagram account yet', 'We will set up and optimise the account before the first month of posting.');
+  else if (d.foll === 'Under 1,000') add('op', 'Grow reach with reels', 'Reels reach people who do not follow you yet, which is the fastest way past 1,000 followers.');
+  else add('gd', 'You already have an audience', 'Stories, offers and fast DM replies will turn your existing followers into customers.');
+  if (tour) add('op', 'Tourists plan on Instagram and Google', 'English captions, location tags and an active Google profile catch visitors before and during their Udaipur trip.');
+  if (d.aud.includes('Locals in Udaipur')) add('op', 'Win locals nearby', 'Hindi/Hinglish content and ads targeted within a few kilometres of your location reach repeat customers.');
+  if (d.aud.includes('Other businesses (B2B)') && !has('li')) add('op', 'Consider LinkedIn', 'You sell to businesses; a LinkedIn page builds trust with them.');
+  const needAds = d.goals.some(g => g === 'Calls and WhatsApp enquiries' || g === 'Online bookings or orders');
+  if (needAds && d.bud === 0) add('pr', 'Your goals need an ad budget', 'Enquiries and bookings come fastest from click-to-WhatsApp ads. We suggest starting with at least ₹6,000 a month on Meta.');
+  if (d.site === 'No' && (needAds || has('seo') || has('gads'))) add('op', 'A website would help', 'Ads, Google and bookings all work better with a simple website to send people to.');
+  if (['Hotel or homestay','Wedding and events','Travel and tours'].includes(d.cat)) add('op', 'Plan around the season', 'We schedule content and ads ahead of Udaipur’s October to March tourist and wedding season.');
+  if (d.loc > 1) add('op', `${d.loc} locations to manage`, 'Each location gets its own Google profile and local posts, so each one ranks in its own area.');
+  const order = {pr:0, op:1, gd:2};
+  return F.sort((a, b) => order[a.lv] - order[b.lv]).slice(0, 6);
+}
+
+let runId = 0;
+function analysing() {
+  const d = read(), id = ++runId;
+  const steps = [
+    ['Reading your business', `${d.cat}${d.area ? ' in ' + d.area : ''}, ${d.loc} location${d.loc > 1 ? 's' : ''}`],
+    ['Checking your online presence', `Instagram: ${d.foll.toLowerCase()}; Google profile: ${d.gmbst.toLowerCase()}; website: ${d.site === 'Yes' ? 'yes' : 'none'}`],
+    ['Matching channels to your customers', d.aud.length ? d.aud.join(', ') : 'Customers not specified'],
+    ['Comparing Udaipur agency rates', `${d.svc.length} service${d.svc.length > 1 ? 's' : ''} checked against local market prices`],
+    ['Building your 3 plans', 'Pricing each plan 10% below the Udaipur market rate']];
+  $('out').innerHTML = `<div class="an" role="status" aria-live="polite"><h2 class="sh">Analysing ${esc(d.biz)}</h2><p class="meta">Working through your answers</p>
+    <ul class="chk">${steps.map((s, i) => `<li id="ck${i}"><span class="dot"></span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></li>`).join('')}</ul><div class="pbar"><i id="pb"></i></div></div>`;
+  let i = 0;
+  const tick = () => {
+    if (id !== runId || cur !== 3) return;
+    if (i > 0) $('ck' + (i - 1)).className = 'done';
+    if (i === steps.length) { setTimeout(() => { if (id === runId && cur === 3) render(); }, 450); return; }
+    $('ck' + i).className = 'on';
+    $('pb').style.width = ((i + 1) / steps.length * 100) + '%';
+    i++;
+    setTimeout(tick, 750);
+  };
+  tick();
+}
+
+function valid(n) {
+  const d = read(); let ok = true;
+  const bad = (id, c) => { $(id).classList.toggle('bad', c); if (c) ok = false; };
+  if (n === 1) { bad('q-biz', !d.biz); bad('q-name', !d.name); bad('q-phone', d.phone.replace(/\D/g, '').length < 10); bad('q-cat', !d.cat); }
+  if (n === 2) bad('q-svc', !d.svc.length);
+  if (!ok) { const b = form.querySelector('.q.bad'); b.scrollIntoView({behavior:'smooth', block:'center'}); const i = b.querySelector('input'); if (i) i.focus({preventScroll:true}); }
+  return ok;
+}
+
+function go(n) {
+  if (n > cur) for (let i = cur; i < n; i++) if (!valid(i)) { show(i); return; }
+  show(n);
+}
+function show(n) {
+  cur = n;
+  [1, 2, 3].forEach(i => $('s' + i).classList.toggle('on', i === n));
+  [...$('lv').children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
+  $('app').classList.toggle('full', n === 3);
+  if (n === 3) { pick = null; analysing(); } else runId++;
+  form.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function today() { const d = new Date(); return d; }
+const dstr = d => `${d.getDate()} ${MON.at(d.getMonth())} ${d.getFullYear()}`;
+function quoteNo(d) {
+  const n = today(); let h = 7;
+  for (const ch of d.biz + d.phone) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `QL-${String(n.getFullYear()).slice(2)}${String(n.getMonth() + 1).padStart(2, '0')}${String(n.getDate()).padStart(2, '0')}-${h.toString(36).toUpperCase().slice(-4).padStart(4, '0')}`;
+}
+
+function delivers(c) {
+  const D = DEL[c.t], k = c.keys, out = [];
+  if (k.includes('ig') || k.includes('fb')) out.push(D.posts, D.stories, D.eng);
+  if (k.includes('gmb')) out.push(D.gmb);
+  if (k.includes('meta')) out.push('Meta ads: ' + D.meta);
+  if (k.includes('shoot')) out.push('Content shoots: ' + D.shoot);
+  out.push(D.rep);
+  return out;
+}
+function adLine(c) {
+  const a = [];
+  if (c.keys.includes('meta')) a.push(`Meta ${fmt(AD.meta[c.t])}+`);
+  if (c.keys.includes('gads')) a.push(`Google ${fmt(AD.gads[c.t])}+`);
+  return a.length ? `Suggested ad spend, paid to the platform: ${a.join(', ')} a month.` : '';
+}
+
+let last = null;
+function render() {
+  const d = read(), {r, why} = recommend(d), cs = [0, 1, 2].map(t => calc(d, t)), o = onceItems(d);
+  if (pick === null) pick = r;
+  const now = today(), until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 15), no = quoteNo(d);
+  last = {d, r, cs, o, no, date:dstr(now)};
+  const card = c => {
+    const T = TIERS[c.t];
+    return `<article class="plan${c.t === r ? ' rec' : ''}${c.t === pick ? ' sel' : ''}">${c.t === r ? '<span class="badge">Recommended</span>' : ''}
+      <h3>${T.name}</h3><p class="for">${T.for}</p>
+      <div class="price">${fmt(c.q)}<small> /month</small></div>
+      <div class="save">Market rate <s>${fmt(c.m)}</s> &middot; <b>you save ${fmt(c.m - c.q)}</b></div>
+      <ul>${delivers(c).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <table class="lines"><tbody>${c.lines.map(l => `<tr><td>${esc(l.name)}${l.inc ? ' <span class="tag">plan includes</span>' : ''}</td><td>${fmt(l.q)}</td></tr>`).join('')}
+      <tr class="t"><td>Monthly fee</td><td>${fmt(c.q)}</td></tr><tr><td>GST 18%</td><td>${fmt(c.gst)}</td></tr><tr class="t"><td>Total per month</td><td>${fmt(c.q + c.gst)}</td></tr></tbody></table>
+      ${adLine(c) ? `<p class="ad">${adLine(c)}</p>` : ''}
+      <button type="button" class="btn ${c.t === pick ? 'pri' : 'sec'} pick" data-pick="${c.t}" aria-pressed="${c.t === pick}">${c.t === pick ? 'Selected plan' : 'Choose ' + T.name}</button></article>`;
+  };
+  const oq = o.reduce((s, x) => s + x.q, 0);
+  $('out').innerHTML = `<div class="qhead"><div><div class="meta">Quote ${no} &middot; ${dstr(now)} &middot; valid until ${dstr(until)}</div>
+      <h2>${esc(d.biz)}: analysis and quote</h2><div class="meta">${esc(d.cat)}${d.area ? ' &middot; ' + esc(d.area) : ''} &middot; prepared for ${esc(d.name)}</div></div>
+      <button type="button" class="btn sec" data-go="2">Edit answers</button></div>
+    <h3 class="h3s">Our analysis</h3>
+    <div class="finds">${analyse(d).map(f => `<div class="fd"><span class="${f.lv}">${{pr:'Priority', op:'Opportunity', gd:'Strength'}[f.lv]}</span><b>${esc(f.t)}</b><p>${esc(f.x)}</p></div>`).join('')}</div>
+    <h3 class="h3s">Your 3 plans</h3>
+    <p class="why"><b>Our pick: ${TIERS[r].name}.</b> ${esc(why)}</p>
+    <div class="plans">${cs.map(card).join('')}</div>
+    <div class="once"><h3>One-time setup</h3>${o.length ? `<table class="lines"><tbody>${o.map(x => `<tr><td>${esc(x.name)} <span class="hint">market ${fmt(x.m)}</span></td><td>${fmt(x.q)}</td></tr>`).join('')}<tr class="t"><td>One-time total</td><td>${fmt(oq)}</td></tr></tbody></table>` : '<p class="note">No one-time charges for your selection.</p>'}</div>
+    <div class="sum" id="sum"></div>
+    <p class="note">Prices are per month unless marked one-time and exclude 18% GST. Ad spend is paid by you directly to Meta or Google from your own ad account. Market rates come from published Udaipur agency prices (December 2026); QivaLabs prices are 10% lower. You own every account, page and asset we create.</p>`;
+  summary();
+}
+
+function summary() {
+  const {cs, o} = last, c = cs[pick], oq = o.reduce((s, x) => s + x.q, 0), sub = c.q + oq, gst = Math.round(sub * 0.18);
+  $('sum').innerHTML = `<h3>First payment for ${TIERS[pick].name}</h3>
+    <table class="lines"><tbody><tr><td>Monthly fee (first month)</td><td>${fmt(c.q)}</td></tr>${oq ? `<tr><td>One-time setup</td><td>${fmt(oq)}</td></tr>` : ''}
+    <tr><td>GST 18%</td><td>${fmt(gst)}</td></tr><tr class="t"><td>Total due to start</td><td>${fmt(sub + gst)}</td></tr><tr><td>From month 2</td><td>${fmt(c.q + c.gst)} /month incl. GST</td></tr></tbody></table>
+    <div class="acts"><a class="btn pri" id="wa" target="_blank" rel="noopener" href="https://wa.me/917231873730?text=${encodeURIComponent(text(true))}">Send to QivaLabs on WhatsApp</a>
+    <button type="button" class="btn sec" id="copy">Copy quote</button><button type="button" class="btn sec" id="reset">Start a new quote</button></div>
+    <p class="note">Or reach QivaLabs at sales@qivalabs.com or +91 72318 73730 to confirm scope and start date.</p><div id="fb"></div>`;
+}
+
+function text(short) {
+  const {d, cs, o, no, date} = last, c = cs[pick], oq = o.reduce((s, x) => s + x.q, 0), gst1 = Math.round((c.q + oq) * 0.18);
+  const L = [`QivaLabs marketing quote ${no} (${date})`, `Business: ${d.biz} (${d.cat}${d.area ? ', ' + d.area : ''}${d.loc > 1 ? ', ' + d.loc + ' locations' : ''})`,
+    `Contact: ${d.name}, ${d.phone}${d.email ? ', ' + d.email : ''}`, '',
+    `Chosen plan: ${TIERS[pick].name}, ${fmt(c.q)}/month + GST (market rate ${fmt(c.m)})`, ...c.lines.map(l => `- ${l.name}: ${fmt(l.q)}`)];
+  if (o.length) L.push(`One-time: ${o.map(x => `${x.name} ${fmt(x.q)}`).join('; ')}`);
+  L.push(`Total due to start incl. GST: ${fmt(c.q + oq + gst1)}`, `Other plans: ${cs.filter(x => x.t !== pick).map(x => `${TIERS[x.t].name} ${fmt(x.q)}/month`).join(', ')}`);
+  if (!short) L.push('', `Customers: ${d.aud.join(', ') || 'not given'}`, `Goals: ${d.goals.join(', ') || 'not given'}`);
+  L.push(`Ad budget: ${BUD.at(d.bud)} | Language: ${d.lang} | Start: ${d.start}`);
+  if (d.igh) L.push(`Instagram: ${d.igh} (${d.foll})`);
+  L.push(`Google profile: ${d.gmbst} | Website: ${d.site}`);
+  if (d.notes) L.push(`Notes: ${d.notes}`);
+  if (!short) L.push('', 'Prices exclude 18% GST unless stated. Ad spend is paid directly to Meta or Google.');
+  return L.join('\n');
+}
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+function save() {
+  try {
+    const o = {loc};
+    for (const el of form.elements) if (el.name) { if (el.type === 'checkbox' || el.type === 'radio') o[el.name + '|' + el.value] = el.checked; else o[el.name] = el.value; }
+    localStorage.setItem('qivalabs-quote', JSON.stringify(o));
+  } catch (e) {}
+}
+function restore() {
+  try {
+    const o = JSON.parse(localStorage.getItem('qivalabs-quote') || 'null'); if (!o) return;
+    for (const el of form.elements) if (el.name) { if (el.type === 'checkbox' || el.type === 'radio') { const k = el.name + '|' + el.value; if (k in o) el.checked = o[k]; } else if (el.name in o) el.value = o[el.name]; }
+    loc = Math.min(10, Math.max(1, Number(o.loc) || 1)); $('loc').textContent = loc;
+  } catch (e) {}
+}
+
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', e => { const q = e.target.closest('.q'); if (q) q.classList.remove('bad'); save(); hints(); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.go) go(Number(t.dataset.go));
+  else if (t.dataset.pick) { pick = Number(t.dataset.pick); render(); $('sum').scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  else if (t.id === 'lm' || t.id === 'lp') { loc = Math.min(10, Math.max(1, loc + (t.id === 'lp' ? 1 : -1))); $('loc').textContent = loc; save(); hints(); }
+  else if (t.id === 'copy') {
+    const s = text(false);
+    navigator.clipboard.writeText(s).then(() => toast('Quote copied'), () => { $('fb').innerHTML = '<textarea class="fall" readonly aria-label="Quote text"></textarea>'; const a = $('fb').firstChild; a.value = s; a.select(); toast('Select all and copy the text below'); });
+  }
+  else if (t.id === 'reset') { form.reset(); loc = 1; $('loc').textContent = 1; try { localStorage.removeItem('qivalabs-quote'); } catch (e) {} hints(); show(1); }
+});
+
+restore();
+hints();
+}
+</script>
+</body>
+</html>
